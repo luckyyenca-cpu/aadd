@@ -1,0 +1,79 @@
+{
+  "method": "local-byte-bpe-v1;merges=256;training-sha256=7d0a8c37a64c7cb3027fac7dadb931c9cbd19e0e5304db5ba17a5f0c58d418ae",
+  "cases": [
+    {
+      "task": "Ch\u1ec9nh t\u00e0i li\u1ec7u",
+      "paths": [
+        "README.md"
+      ],
+      "risk": "R0",
+      "modules": 7,
+      "full": 29330,
+      "routed": 6169,
+      "full_sha256": "ecd320860e2443d7bac46aa114f76b4dc3dbe4cc4381f7e81bad5db3c0ebfcd3",
+      "routed_sha256": "0217b86d63da944eaae5bdf409f06ab79bf1631f216232fbf0a5ae0854bdfd69"
+    },
+    {
+      "task": "Fix validation",
+      "paths": [
+        "src/parse.py"
+      ],
+      "risk": "R1",
+      "modules": 14,
+      "full": 29331,
+      "routed": 10729,
+      "full_sha256": "50bfa04defea731ca7e16922d02ef173db44012bd5911866cc49a57e3424b135",
+      "routed_sha256": "28f7be060d1bf464de0d44d060b7fc7fcac84e3ae1a3b952da46863f17555d77"
+    },
+    {
+      "task": "S\u1eeda ph\u00e2n quy\u1ec1n",
+      "paths": [
+        "src/auth.py"
+      ],
+      "risk": "R2",
+      "modules": 18,
+      "full": 29330,
+      "routed": 13104,
+      "full_sha256": "e761feb3fa7fcc7a257da30dbd29a2658a5d429646c2053f52e98d42a6966ee1",
+      "routed_sha256": "2621f8543994480bdf6ee68f07131352ebb476036a96da7a160bfc88d47efbc7"
+    },
+    {
+      "task": "Discover external skill",
+      "paths": [
+        "skills/index.json"
+      ],
+      "risk": "R1",
+      "modules": 13,
+      "full": 29339,
+      "routed": 11495,
+      "full_sha256": "0bee573d47b70810721653372925c4af024dd4a71d1428fa2a0ad28cdf28a0ae",
+      "routed_sha256": "6d10efd80fd44f9895b0b0951890b90c4b6759ab8ab1b77a29231cae316b7c58"
+    },
+    {
+      "task": "database migration",
+      "paths": [
+        "migrations/schema.sql"
+      ],
+      "risk": "R2",
+      "modules": 20,
+      "full": 29337,
+      "routed": 14167,
+      "full_sha256": "4e214278991122f7eb5e34bc9aaf51614a045107fef5181c301abdc3fb8584f8",
+      "routed_sha256": "69936fbe247299dff77ab1f37fbf54663e7f913cb3721b3ef37291a5610be83f"
+    },
+    {
+      "task": "tune latency",
+      "paths": [
+        "src/cache.go"
+      ],
+      "risk": "R1",
+      "modules": 12,
+      "full": 29330,
+      "routed": 9460,
+      "full_sha256": "96764af6ccc6db3bca81b73c0bf51b52f6c7512ba44e351a3ac239fd057b3af4",
+      "routed_sha256": "3961cc565414a7a696025870aa0f8c0478983379e92c9a61acca9b8c40d914ec"
+    }
+  ],
+  "full": 175997,
+  "routed": 65124
+}

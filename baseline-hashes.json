@@ -1,0 +1,425 @@
+{
+ "files": {
+  ".aadd/modules/architecture-boundaries.md": [
+   "35febc476bfb959ce786969f63a7d00d9ad40df31101e34a66aace57390c1f00"
+  ],
+  ".aadd/modules/architecture-contracts.md": [
+   "eac9018545ab585d59959c581b6d970b019653512439ee742216d395668f5148"
+  ],
+  ".aadd/modules/architecture-drift.md": [
+   "35bc48591d7494ce43d9257abb180ca8f20e811664b2be9647ab242c4efa01e4"
+  ],
+  ".aadd/modules/architecture-layout.md": [
+   "958a883c59a006bd531e229283d17055b8e7509c918c2280978286fa94daafd8"
+  ],
+  ".aadd/modules/context-budget.md": [
+   "d6069dfffabb26c25146c1605565e8e6419ce2e31befa3ffccf3384b7df7e636"
+  ],
+  ".aadd/modules/context-checkpoint.md": [
+   "17568ad825fa82acf7af860aa470fe863919ce3918b747f31174ee8f19f3269c"
+  ],
+  ".aadd/modules/context-models.md": [
+   "0c3e334f23693b75e58fd439ab10f0c3a3da32ad86e2a396027151325b8d3ab3"
+  ],
+  ".aadd/modules/context-navigation.md": [
+   "54a8d1cb020032354c1970e3c67574b31d51db63da7d02a379f67d85872582e3"
+  ],
+  ".aadd/modules/devops-ci.md": [
+   "834ddfb02a258adcb54d73f1c6a4f9161a81db810e1c3c892bd9098b81c51f18"
+  ],
+  ".aadd/modules/devops-release.md": [
+   "a64fa35e8471691b545b03879829e7f15072aec6554bca2a3d4f7d2f7a81120c"
+  ],
+  ".aadd/modules/engineering-accessibility.md": [
+   "cdfab90985a750fa63d92d3545d170f3cd05b76bd81d8c7aab2bb57230fe2730"
+  ],
+  ".aadd/modules/engineering-clean.md": [
+   "e7a8d0f533c97db29465b7237f4c3306e226b8e6be590f648e923a0ea69b73d5"
+  ],
+  ".aadd/modules/engineering-concurrency.md": [
+   "635dedd2cdb2057457986c0331f30f697f647a0075515897199cca92710e8f3b"
+  ],
+  ".aadd/modules/engineering-errors.md": [
+   "63a6f800aaa381be4af23bf0f3730310520a515ec3e1b5862b435c3cffdf7600"
+  ],
+  ".aadd/modules/engineering-integrity.md": [
+   "1fcbe15bf0696f7fd22296acc6e9e79537f357cf4fda6aa325ed610468309b16"
+  ],
+  ".aadd/modules/engineering-migration.md": [
+   "c10ac29c035b2675c41de374a8a16c3d227ae9d8d1099afb6061f579120d2f4d"
+  ],
+  ".aadd/modules/engineering-observability.md": [
+   "c2c27b483c751bffd7d824bfaadeaecf102ad21a0a057e9dc24d376516bcb6fa"
+  ],
+  ".aadd/modules/engineering-performance.md": [
+   "2a75d1d976cc22c30bdf505c30da629b213076a6e19347bd9e18f3fb888127a5"
+  ],
+  ".aadd/modules/engineering-refactor.md": [
+   "102e1bac81b037f40c08171baadddfa4ce9ee72dfe0d6c9f77225adfebb6194e"
+  ],
+  ".aadd/modules/engineering-reuse.md": [
+   "13c202280f6131a27381824c70c6db97b3b2456e18276845ac54643cb47e513d"
+  ],
+  ".aadd/modules/git-scope.md": [
+   "40ea09bb93c568b5ce5c6f896e2459cb1c3e71058806a2fb4dc92fc8af5da230"
+  ],
+  ".aadd/modules/knowledge-adr.md": [
+   "c35026466b6068f00268453d97ad269cc5718aa392800f017563982a42e8a3ee"
+  ],
+  ".aadd/modules/knowledge-handoff.md": [
+   "9bf6fe69dcc1fd490feeb86bd844615aaebfa9bb3e784dc9be2a897ed7742487"
+  ],
+  ".aadd/modules/product-agile.md": [
+   "c0b6bd72cca040ab1540fdda04104ef597dd010967df9bda8b4f77853a2ee1d1"
+  ],
+  ".aadd/modules/product-requirements.md": [
+   "4a59cc38c4bdf3bdc899954d8ac5e980d2e37b629333f1f392201ae401947aa5"
+  ],
+  ".aadd/modules/qa-debug.md": [
+   "f9c60b4a15361bc6bd6e5c54ce33a47393e74e8f3c1602e816054b73b8e20455"
+  ],
+  ".aadd/modules/qa-properties.md": [
+   "c562f5b98ff52648350c6d73c2deb18fef39cae4b4372b9cb680d792885b6b5c"
+  ],
+  ".aadd/modules/qa-regression.md": [
+   "10cfb5a52fce5468601b8036ddffc49faaf4f4ff0b4edd7c7668cea9c82aa282"
+  ],
+  ".aadd/modules/qa-review.md": [
+   "99c49c170d400f4198b26ff8719cdc64c3099973020783112f2d38f398810f9f"
+  ],
+  ".aadd/modules/qa-self-eval.md": [
+   "a58691d8592a1118bb266128d2faec0d1734b2b2dc0fc4a0c092e834bed48f4c"
+  ],
+  ".aadd/modules/qa-test.md": [
+   "435efe19918d5537b27cecb36d4ba906c1b353f18d4d8f058ab23a3fe61926c7"
+  ],
+  ".aadd/modules/quality-gate.md": [
+   "2d7fa8c979e9fc4ed8cd48b2560bbc983f3d6b01beb29bf02ac8fb2f9a841007"
+  ],
+  ".aadd/modules/security-agent.md": [
+   "b4240049018f59ccb58aab0264444e27af22e979410be5311d8f621e2ea05157"
+  ],
+  ".aadd/modules/security-api.md": [
+   "8cbf603874d67e8f3d47a1791d0bc0bfeb8c356b3182d8f779a6aed0f8da4ba7"
+  ],
+  ".aadd/modules/security-auth.md": [
+   "7b23f412953ca5ba646ad9acc9c7eda76f56429969d1d6a4e7ef78d899416a0b"
+  ],
+  ".aadd/modules/security-container.md": [
+   "6fe844b3ad7a4f949e9c60df5aaf37e7f4db18e58f492179686ca5cf1cb19a86"
+  ],
+  ".aadd/modules/security-data.md": [
+   "ede9ae904630dd100f84ab83bd96e3da0e58b9a05b0c63e341c05bf3303c91d1"
+  ],
+  ".aadd/modules/security-dependency.md": [
+   "24b880dd7ac4182b047309770341a77c6b390bdb6310b6040425f957b09d8e09"
+  ],
+  ".aadd/modules/security-infra.md": [
+   "571e83cfa704086ecb2f8b354200a0b6c5d61c4a98ce2fee490b4d3f392a4c68"
+  ],
+  ".aadd/modules/security-pentest.md": [
+   "a00cb0155fb54f5a99a54a9d7a5b9fd1466b720dbe7a00a700e1f9138c8ec257"
+  ],
+  ".aadd/modules/security-remediation.md": [
+   "612d0f5d2c90e42f9fffc8d69c51a580178f47a577eb4b01207b6cb149c8e058"
+  ],
+  ".aadd/modules/security-secrets.md": [
+   "dfe99bfefb10c2e04aad44cc8753b485408430890b43dd9098a4850830e5c205"
+  ],
+  ".aadd/modules/security-source.md": [
+   "6ed35c312df6d4e161cfcad71a83b37f39e6d1104f89662cb934b6cf41ffc24e"
+  ],
+  ".aadd/modules/security-threat.md": [
+   "e9f5118c6a958c3defc47b30baf98d8616c14fa6499c0da91823c45dd7f7e309"
+  ],
+  ".aadd/modules/skill-discovery.md": [
+   "b02cc7734abb36660acb8718d0260991f95c6c013a7b67f7fe2ed2818b314db4"
+  ],
+  ".aadd/modules/skill-governance.md": [
+   "79d038494957b1326bbbc38b455718bff6fdb3a638382ee4970b58d7449bcfcb",
+   "2173942f3c5f6e70e8f153bcb933b8f501f0853c43ee1217e949ded248f1571a",
+   "6efc4c20a4bb7873f36ecfd2a1e7ddce62e42c9a077d6572c5fd8399cfaccfaf"
+  ],
+  ".aadd/runtime/aadd.py": [
+   "4a5434965e21df33a481d09791a34216c01488c91a06b8349da0ab9098750f7a"
+  ],
+  ".aadd/runtime/catalog.json": [
+   "67aeeb6a13333365f60503ae4924ddff1ac3a4203ae0ebc8b3aec8d41c16039f",
+   "55b3995c33d11923ce308f156f41d95499ce8933473fde85d01d3e448498201f"
+  ],
+  ".aadd/runtime/claude-settings.json": [
+   "8f1e241e19f076ca9870139fbcb0184e65ac9040a5010ab6db18d8e28e1a21be",
+   "43856b50ceab772d1d282fe35a310dbaad5769af225d9c4ce39995667897f93b",
+   "9870c6de08cbf88a75a9bcba9754c9f74a4a2f471dbb32c13f7709f8a6ee5a9b",
+   "6154f801a7880f46bb0e3cce76e4d12f21eabdd45757fc998c588aa5e19c9c52"
+  ],
+  ".aadd/runtime/done.py": [
+   "d4cf10a4de3603b2668a12fc05c3df5a4ec6a98ecc1f8d70f8d093b352e6bc8d",
+   "a243e3bbbc748eb872e0eb18c07e0b87fcdd164a8bf22b8c3bbec4173e994e79",
+   "c7a2b4ad1bd008fd4491c1be1fca6cb82ef61f044882a508f7eefc2f589595b0",
+   "2db34bc9ebae09ada77ec2b62d797c9fa71d8ecf9652aa0c17f2c78eeade9da1"
+  ],
+  ".aadd/runtime/enforce.py": [
+   "0afac3620524dedde722ecc9d8e0d91c40a07d6a2655947a819da66195c32270",
+   "6c1b629336fbbfa5e5c479389460ea54a81951b5c53ed6fa55d4dce7f513712f"
+  ],
+  ".aadd/runtime/eval.py": [
+   "826967434fd6cbebb50e1f39e4cbf153d451757b86757ee01cc9b63066e3171a",
+   "2009cb5c67c648c59bd67622dfc73ed1abecc37b2a18e3d816e174f5e56e88f4",
+   "80696d75fe02ae74026623a544dc48ad8ebc39aa1b42577f092835c7fd1303f0"
+  ],
+  ".aadd/runtime/guard.py": [
+   "b041c4326a4c2659c1a720b650a50bba4ce6a47b864eb5dd1ea52645752c524f",
+   "bad3483df468a202f0c31fb14a59bda8cac1de4867532017910ab61d175990c9"
+  ],
+  ".aadd/runtime/models.py": [
+   "864d8517d2f9ed7fea5b859d83a746d90770e8a63c475597547b009b5029acef",
+   "841876ff88d5f62b9006d93a921b23c1db537e2c038cb3ca7b8ba5659d9a064d"
+  ],
+  ".aadd/runtime/packages.py": [
+   "5ff6a5a6b5eeb2a8966038b1882551db14e4e077a55f44efc7df142450c3a1b3"
+  ],
+  ".aadd/runtime/provenance.py": [
+   "b153822856f1345d98beca878c5b76fccde2a7ad53b45ca898ac3e47ec4f4fa3"
+  ],
+  ".aadd/runtime/reports.py": [
+   "160771bc05990b56db6bdadfb5c0bf31247d4be4a75c1652327cad6777fdd1b6"
+  ],
+  ".aadd/runtime/route.py": [
+   "dec53272976968deae1ad4030bd06d3632a220a776ac47c840862818db8ddcdc",
+   "d723dd1b9c7f1c6030d6320cbe6ec94fb7ed58ad845562aeda8666d629519b54",
+   "26830083b8e9d817fcdf6c1a2d350833465af4283b74b2a459a42a57f59dde38",
+   "f86152a63ac58207a6f20482ee2709a2f7b2170bbb24b1b5ae982139342a8754"
+  ],
+  ".aadd/runtime/scanner_plan.py": [
+   "ef6286d9be01d7eb6e2d8d5d16e0e536ed5f8886b840d14152b25e70cd3bd799",
+   "24c13c2642af5a181bfd822ad81bd63aa072f6f1c55e77e7ccee61adc14c87bd"
+  ],
+  ".aadd/runtime/skill_audit.py": [
+   "79e9cf55ed59d4b5361b0c7e3f9e08630467769f89e53d36e060d9d574b0edaa",
+   "0ee3a5c747af32756be64378f49a3701d361115edf10d601c9bc56f0061a7362",
+   "1a5ecd1e7f932bd33fe3e40dce2630bab388e5f455cece7e651a7443e80d1597"
+  ],
+  ".aadd/runtime/skill_dedupe.py": [
+   "5a6c050d1198a34c35ed452ab3d3e62347fa9e2cc453bd53bb2e671ca2e874b0",
+   "7b56bd5e31889c19c4bde98a8bbef1a693e436e3f6e421c706e6dc95b6bc2dcd",
+   "3a59709c3b5f575c6fc0fb65206fa1c55dbf8234165004ded81ffcad7612f9ea"
+  ],
+  ".aadd/runtime/skill_registry.py": [
+   "a3e6da81f0948f7de9fb49ebf181382f47a3d18850b8498c7362f8c7106fc152",
+   "59358bc1bc22b430c506aecc5d5208b61c7b90d2c2b5c55ab11fd73301af0b71",
+   "985a78d7ed7676213547578a9548c360291d3b5511dbdcd2f7ad451525cac09c"
+  ],
+  ".aadd/runtime/state.py": [
+   "dacea30eeb525c993f40f33a7314cc2a2a0b1894b22f5b2e2d914311d2672412"
+  ],
+  ".aadd/runtime/trusted_ci.py": [
+   "1e46b52924a489860c557425f7a201eae270db882c7d46b21493d80c56b9e476"
+  ],
+  ".aadd/runtime/verify.py": [
+   "705feff2ae2f479a21b74dc238b93e1d7ecf00f86b2c723c869180515dc6af2c",
+   "dea0ff77d819fd19d706da5eff943cc9e7aa4355d7fa77d915707038cce92768"
+  ],
+  ".aadd/suite/examples/spec_example.py": [
+   "4fcebd083fe5b60fb815b46590e2c27383eb05a51818fcca85b2de67cd9c7510"
+  ],
+  ".aadd/suite/gate.py": [
+   "cbb8f003e8e59fe3da840aee136d6b276c45850693c373baec597e149778b867",
+   "e15a503a6a486431aa421ae0d88f0f38278fe61c713598ac3882b719d34ab5cf",
+   "ba6819af25b307eb43af78d858fba3bad08e6348041cd70facddea6abead17b7",
+   "98933993dff08b4c7e95e73f30dd01809241414f2dcf7f5fe818e32dab2db7b3"
+  ],
+  ".aadd/suite/ledger.py": [
+   "e849a8e6221a5dc605ba21793604bb99e741e02196ca065fde09aeef0d8fe004",
+   "bdcec83fe84b6c513025e30a19da30240327f329de8c955cd15af94ec690abc7"
+  ],
+  ".aadd/suite/modelcheck.py": [
+   "c31d91efb875802b5ee5af8decfba7b8b70293ace9d2e0639cf64df184e0a112",
+   "b42d7d62e5943738f61e470cc258e5bd53c2758e8c7089ceaa25c3449c7c9649"
+  ],
+  ".aadd/suite/overnight.py": [
+   "fac59b5c36a2c66289f901e6490b57205b7f2cef6f9b1b9f28f6d343a95f734b",
+   "6c4f9e1f8981816afe884de378a6bc86724e24adac170e18fb63515c43ab66d1"
+  ],
+  ".aadd/suite/report.py": [
+   "2c0be960a6368ad0e8b76d9f487dadcc2cdc32e95cc55152b8202596afe9e794",
+   "884397ce0d04783995c2ef302d84a1abc44a8bea2837f2b5757727560047ea89"
+  ],
+  ".aadd/suite/ui_check.mjs": [
+   "135b00d6b95976df6cf8a183f4967e81b9325fe6a648ecfb8a1c9e213738914a",
+   "ab30be7883eb67340e219db27fc77b8eb7e6e8f52633428bfa89d109a14d9cce"
+  ],
+  ".agents/skills/aadd-v5/SKILL.md": [
+   "47fdbd6c516b0107afa4a1492fcb406440b8a1ddb1d4c63bee5d6256b22503a0",
+   "2f34de9e84415346bf32942138d8ccc858588ae2bcfad62a88aa6ef921864c67",
+   "d740c889d0d058e0de6850f0316f633e322da0ddcf0c0366f37a930ad1e775fc",
+   "a14187db032826e16ab1f5ed2e821cba163d42fa56346bc3958d070663def4ea",
+   "e391c615090b6d7d7e2fb3fb0e7f1b8a8ad005823f90eb6873119e9cc8820989",
+   "dda78567bb149002ff079be79a4b3e18b1644b9ba0a4b411470d5cd22b501da5",
+   "abcdfc6221762506e664d227df1c09f0de3fac097f3dfc5d97ce2598952f2408"
+  ],
+  ".agents/skills/aadd-v5/core/ADVANCED.md": [
+   "7d0a8c37a64c7cb3027fac7dadb931c9cbd19e0e5304db5ba17a5f0c58d418ae",
+   "e8d6c5f796137b306c6befd057c6ec1de0259e34695e2f63ec38975852085384"
+  ],
+  ".agents/skills/aadd-v5/core/EVAL.md": [
+   "c70837c0896709578fe023a27f3f449918d9a6dcd4040cc1875f40e61c5515ab",
+   "da08968915691d95dca61a4527fd4d9ab44bcc24f5a8ba1e99c4e6c9fe778e3d",
+   "d374e763e88b002bc7e4832bfc091209880244ef1d25be09e94e33a7b31ec486"
+  ],
+  ".agents/skills/aadd-v5/core/MODELS.md": [
+   "bf97ba850ce3b1bc563c4385fd6231d0564a993cf523fea0262ff9f73c8840b0"
+  ],
+  ".agents/skills/aadd-v5/core/POLICY.md": [
+   "0212c0563f4403e5e06cbcf299a6e76f7520a0c1d103647c91eba0b00445780e",
+   "5744b86ea7a6f14324887cc9f53b5a6e08481e5b534ed0536a9cd1c9fac3ea71"
+  ],
+  ".agents/skills/aadd-v5/core/RUNTIME.md": [
+   "07dd69888c29c1b89da48ce12b72b6c818d664c3142d2bca23fe92195451713d",
+   "2b378ce9c9ddd16c068b69f5922b44b8a56d06258259bcafa22eaab26ddc7ba7",
+   "d6cfca5af910c5e35650d68b54bb44c58ea371f60bd2587cf970bf7a363f5291"
+  ],
+  ".agents/skills/aadd-v5/core/evidence.md": [
+   "785f9e0e097d2b1ea33b3c6d2195f04a7f1600afd2d035b06c13bd4b304c6c97"
+  ],
+  ".agents/skills/aadd-v5/core/handoff.md": [
+   "2401be3695520008fcc72e581f730de3cae66a344146d4ac50aaebf09fb76000"
+  ],
+  ".agents/skills/aadd-v5/core/security.md": [
+   "26e9bb4df3ed9b96ae12ef1041e7965ee3a1194774bf1529da18baded736a90c"
+  ],
+  ".agents/skills/aadd-v5/workflow.md": [
+   "bb46aa393c0ca8d8915442e41101e4444683aeb6793995db1a6de2ab74ab5640",
+   "2e0d2ce9528b193da2e5f72ab855dc0732f9ae5782495a1141d6b61dbe1485b0",
+   "f3c9278ad3e41c9592db35f3847fd40bd9faf508ea9599947e5d2c8001a614bb",
+   "8da8121ce11c29d1e74d4ca1056890ebf56cc215662aeb55eeb8ddcc80d6c4b1",
+   "dab0ffe14f52d2bace8ca11c2e3570a5b79c47a6a741d2a237da57893a3c1e5a",
+   "218747eb5da70c13d23ef5560ac8b3656b0b98ff58563fee301d3dca8b0fa978",
+   "010a4cb3d54138d4eff7b16243e12034985cb192918b3b9fd770027239ea7f36",
+   "ed5aec3ef605140cf916c828036f496c5349101f6506bda1961fb075e9406750"
+  ],
+  ".claude/agents/aadd2-analyst.md": [
+   "08b6912385a45bbd35896f448906ff7ffc53044f8d1123e36e3e7f9b985df404",
+   "2e08526da237ae7e00d07252c070dc479eed54211a508ccdd688c98c30758496",
+   "3afa2f387b8f585589a3b58da0cf77861b4b214d537beb601fc4c7a149eeb066"
+  ],
+  ".claude/agents/aadd2-architect.md": [
+   "c05e67acd1b101539bb2367e1cf8c57e20239fd9fb32554f5c8bc33f2fe91de3",
+   "16d5f9a77ff8cd20b67a658737984041c3bf44a5e8d99fbcffd521c7c29b39a9",
+   "8936d933156d8dedff03f57a88f8dbb651398809db1f9969ccdd9a919e212511"
+  ],
+  ".claude/agents/aadd2-coder.md": [
+   "87dcb975e0b430cc23a0e3fe72c0e377bc8f3b54f274607ea398c66ce18ff06f",
+   "4e6e07a2f872860f95098765e94a60affe376626783f60f9ff0fbc9eece13324"
+  ],
+  ".claude/agents/aadd2-devops.md": [
+   "b62e3c9ba9b5a10f90614041fe7b5218b276f09ce365cd713d06fa44a192cc00",
+   "7f64d65854e006adfc94a573edc57f0bc2f6ce870581f336038736cd24157a51"
+  ],
+  ".claude/agents/aadd2-doc-writer.md": [
+   "2fc0460eea05b5e911b43cdb795fbd19dd5228794f5f228f793e63f8744f3933",
+   "e74000ac1756e750438d11f5c06bcb6cca229551591cf379d465dd6470569370"
+  ],
+  ".claude/agents/aadd2-orchestrator.md": [
+   "bc6476eb361ba4f451b0c03e786009493c2a17e7884f21f3c911ec7ba56ea11c",
+   "d6e0aa8c1049ce4ea57b33d564fcf8a658f3fd3d70554ab5e5183a769f006626"
+  ],
+  ".claude/agents/aadd2-researcher.md": [
+   "de2bb57c6a3e7772c712eca6f99bd158b910b206b2e711d88b97d9a343d265dc",
+   "4cddfa05a55d81aba28ecd88aedc493ea0cd6725408bf4953ac551f7d9794040"
+  ],
+  ".claude/agents/aadd2-reviewer.md": [
+   "024bc105af9764af4fd99caba8a503adc365cbef46f513741ea6d7a3445459c1",
+   "84262bfe73167ff0b9ddb1fc4aaffb8b8638307cdaf5fd7309502b03600d968c"
+  ],
+  ".claude/agents/aadd2-tester.md": [
+   "7748accc17f00fddfb6391af413dbad6f566ac827d1f4ac5d04c997b45dd4dee",
+   "4941d41c4e90c028b759da6cea35d44c35a0a18203013cd7fd549df32d45e615",
+   "92aeed6fe3bdc44a30eb70fd7f8d9cbeb719f8fec0534972a5eb1d870dd4eda0",
+   "7088c9a291975b5ae2ba30c91fab8387fe7f38ce7476bd970079f99f19c36443",
+   "795786cd8745e3230365af2bab16522ddce94d284437131a688595b77142b980",
+   "7f45f6c06f4e737659abcb9357d540f27ea2785a7c4097954e457139007438e9",
+   "5c157c6e4b7d0f62acfcc764802f92fa8ca845f49c3e7ab34c1eefc3c9a0eebc"
+  ],
+  ".claude/agents/aadd2-ux-designer.md": [
+   "0f5a72867108c4c6f43b07dcc42a1dcffa1d6aa51b71f977b403e8caef590df4",
+   "8bb12fe409fb6802fb3c0e875e9491ee20806329a369f8e560373af6836ea128"
+  ],
+  ".claude/skills/aadd-v5/SKILL.md": [
+   "804e7593f08eda7267368d264483a35ad46992766ded779a6320071c5f8f641c",
+   "0749d5302683aba2f54dc88320f5cdc96d05caa657ba74dcf573161444c9fcd0",
+   "1eeeaadc8a9ff9d9ed0d31d7d38940dc9ac0d01dd31ffb870be5c061e820e8c8",
+   "abe049884d9905b95dd37ccb530cbcb1599be5ce4f9c153426a4f295da22c187",
+   "5503d60b9e9cc75b4905e41e4701f30309c2bc4b02ea52d1cc8fe3fec3ee7134",
+   "8bb550eb0b9f3eeacab773d094f0affec0164a90bd0b5325e73fe8002180380b",
+   "add1f04be7ea2cee10baf9e574a8e5f76974baf5dbfea3e769d247c6d53b2834",
+   "d279e475504ebbb64fe9801c4151ba01b15b1edb92585f2b8efc6d6c6c48de66",
+   "f3b00feeb180e00df08e11d67e48f5922ad459c3d2e62006000adf2d494724cf",
+   "aa7aa74313b27da9e673a693c4316c132c31c764ec8f110fe23a830ee0c26686",
+   "7628b34c1a7afbe9874757cafc449a1ab42cddc55acc4fbb8fac4f2ccf99adcf",
+   "2e4b37ebfb0fce9be33d0bd05ff2eb91c0a990cb9c446746f873b5a79bef2d5d"
+  ],
+  ".claude/skills/aadd-v5/core/ADVANCED.md": [
+   "7d0a8c37a64c7cb3027fac7dadb931c9cbd19e0e5304db5ba17a5f0c58d418ae",
+   "e8d6c5f796137b306c6befd057c6ec1de0259e34695e2f63ec38975852085384"
+  ],
+  ".claude/skills/aadd-v5/core/EVAL.md": [
+   "c70837c0896709578fe023a27f3f449918d9a6dcd4040cc1875f40e61c5515ab",
+   "da08968915691d95dca61a4527fd4d9ab44bcc24f5a8ba1e99c4e6c9fe778e3d",
+   "d374e763e88b002bc7e4832bfc091209880244ef1d25be09e94e33a7b31ec486"
+  ],
+  ".claude/skills/aadd-v5/core/MODELS.md": [
+   "bf97ba850ce3b1bc563c4385fd6231d0564a993cf523fea0262ff9f73c8840b0"
+  ],
+  ".claude/skills/aadd-v5/core/POLICY.md": [
+   "0212c0563f4403e5e06cbcf299a6e76f7520a0c1d103647c91eba0b00445780e",
+   "5744b86ea7a6f14324887cc9f53b5a6e08481e5b534ed0536a9cd1c9fac3ea71"
+  ],
+  ".claude/skills/aadd-v5/core/RUNTIME.md": [
+   "07dd69888c29c1b89da48ce12b72b6c818d664c3142d2bca23fe92195451713d",
+   "2b378ce9c9ddd16c068b69f5922b44b8a56d06258259bcafa22eaab26ddc7ba7",
+   "d6cfca5af910c5e35650d68b54bb44c58ea371f60bd2587cf970bf7a363f5291"
+  ],
+  ".claude/skills/aadd-v5/core/evidence.md": [
+   "785f9e0e097d2b1ea33b3c6d2195f04a7f1600afd2d035b06c13bd4b304c6c97"
+  ],
+  ".claude/skills/aadd-v5/core/handoff.md": [
+   "2401be3695520008fcc72e581f730de3cae66a344146d4ac50aaebf09fb76000"
+  ],
+  ".claude/skills/aadd-v5/core/security.md": [
+   "26e9bb4df3ed9b96ae12ef1041e7965ee3a1194774bf1529da18baded736a90c"
+  ],
+  ".claude/skills/aadd-v6/SKILL.md": [
+   "7c831d58b6a5bdcae0ac05166705129de5b1f3352bd20456c3a9b7f53e4d3dac",
+   "64660ef68623215cc7c8838bdc052f2ad5fd65e8258eb2ea48e757259241c149",
+   "97bc7eb7ef18350d7d3a841543e0b06b5a509be594855259a6a36ff134b79311"
+  ],
+  ".claude/skills/aadd-v6/modules/stack-react.md": [
+   "d38c79f97d68855b248174d1846cdc3491db75396bc0eaa78d553f532aaa8771"
+  ],
+  ".claude/skills/aadd-v6/modules/ui-guide.md": [
+   "e4e110268b2e38a4f6a3c5a5480cb8c3b5083f499de1b1fcf8e7df5053406fbe"
+  ],
+  ".claude/skills/aadd-v6/runtime/v6.py": [
+   "e7d68ee7baf81084f0f38386b32dc090ca1f26d9a169f069e066ec7e63294487",
+   "a8f7a453490073fe474efea6fc93947ace5f75b8c5345203eb01a9e9d99a83ef"
+  ],
+  ".claude/skills/aadd-verify/SKILL.md": [
+   "073acf43cca72a99927ed352ba73e20119b0f459ca55bcdf21e728d5236d7d4e",
+   "76b05471ed5d7bb35f35677904e8f4f65dad6b53ef0395ea903507a3c4567c24",
+   "593cb050eca31713b40e5f508e86d4c9d54b7a8e3e5b7b7136be5e1cef480523",
+   "48f6997b0b74b335bef81241f3d2e00e361453d1927b0035ab39525f51b9f3b6"
+  ]
+ },
+ "note": "SHA-256 của file do AADD RC5, Final Candidate và các bản trong \"releases\" cài. Installer chỉ thay file có hash nằm trong danh sách này. Thêm bản mới bằng tools/release_hashes.py trước khi đóng gói.",
+ "releases": [
+  "5.1",
+  "5.2",
+  "5.3",
+  "5.4",
+  "5.5",
+  "5.6",
+  "5.7",
+  "5.8"
+ ]
+}

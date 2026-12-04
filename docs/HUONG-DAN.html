@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hướng dẫn AADD 5.8</title>
+<style>
+/* VOICE  work: tài liệu hướng dẫn kỹ thuật, đọc và in
+   IDEA   bản đồ tuyến tàu: mỗi bước của story là một ga, chốt Done là cửa soát vé
+   PICTURE sơ đồ tuyến một story ở trang đầu, thêm sơ đồ thành phần và sơ đồ hook
+   COLOUR trắng, mực #0b0b10, xanh tín hiệu #00a862, đỏ chặn #d6402b
+   TYPE   Segoe UI (có đủ dấu tiếng Việt khi in), Consolas cho lệnh
+   LAYOUT một cột A4, hình rộng hết khổ, bảng không bị cắt giữa trang */
+:root{color-scheme:light;--bg:#fff;--ink:#0b0b10;--mute:#4b5563;--line:#d9dde3;--green:#00a862;--mist:#eafaf2;--red:#d6402b;--code:#f4f6f8}
+*{box-sizing:border-box;min-width:0}
+@page{size:A4;margin:16mm 15mm 16mm 15mm}
+body{margin:0;background:var(--bg);color:var(--ink);font:10.5pt/1.55 "Segoe UI",Arial,sans-serif}
+main{max-width:180mm;margin:0 auto;padding:0 4mm}
+h1{font-size:30pt;line-height:1.05;letter-spacing:-.02em;margin:0 0 6pt}
+h2{font-size:16pt;line-height:1.15;margin:20pt 0 6pt;padding-top:6pt;border-top:2px solid var(--ink);break-after:avoid}
+h3{font-size:12pt;margin:12pt 0 4pt;break-after:avoid}
+p,li{margin:0 0 5pt}
+ul,ol{padding-left:16pt;margin:0 0 6pt}
+code,pre{font-family:Consolas,"Courier New",monospace;font-size:9pt}
+code{background:var(--code);padding:0 3px;border-radius:3px;overflow-wrap:anywhere}
+pre{background:var(--code);border-left:3px solid var(--green);padding:6pt 8pt;margin:4pt 0 8pt;white-space:pre-wrap;break-inside:avoid}
+table{width:100%;border-collapse:collapse;margin:4pt 0 10pt;font-size:9.5pt;break-inside:avoid}
+th,td{border-bottom:1px solid var(--line);padding:4pt 5pt;text-align:left;vertical-align:top}
+th{border-bottom:1.5px solid var(--ink);font-weight:600}
+figure{margin:8pt 0 12pt;break-inside:avoid}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:9pt;color:var(--mute);margin-top:3pt}
+.lead{font-size:12pt;max-width:160mm}
+.band{background:var(--mist);border-left:4px solid var(--green);padding:8pt 10pt;margin:8pt 0;break-inside:avoid}
+.warn{background:#fdf0ee;border-left-color:var(--red)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10pt}
+.toc{columns:2;font-size:10pt;margin:6pt 0 0;padding-left:14pt}
+.page{break-before:page}
+svg text{font-family:"Segoe UI",Arial,sans-serif}
+</style>
+</head>
+<body>
+<main>
+
+<h1>Hướng dẫn AADD 5.8</h1>
+<p class="lead">Bộ skill và agent cho Claude Code để làm phần mềm theo Agile: bạn mô tả sản phẩm, các agent <code>aadd2-*</code> viết yêu cầu, thiết kế, code, test, soát và chấm chéo từng story. Một story chỉ được ghi <b>Done</b> khi có đủ bằng chứng, và từ 5.8 việc này được máy chặn, không chỉ dặn bằng chữ.</p>
+
+<figure>
+<svg viewBox="0 0 760 250" role="img" aria-label="Tuyến đi của một story: Refine, UI, Design, Build, Test, Review, Judge, Docs rồi qua cửa soát Done; lỗi quay về Build tối đa 3 vòng">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#d6402b"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#0b0b10"/></marker></defs>
+<rect x="0" y="0" width="760" height="250" fill="#eafaf2"/>
+<text x="20" y="30" font-size="15" font-weight="700" fill="#0b0b10">Tuyến của một story (lệnh next)</text>
+<line x1="50" y1="130" x2="640" y2="130" stroke="#00a862" stroke-width="10" stroke-linecap="round"/>
+<g font-size="12" fill="#0b0b10" text-anchor="middle">
+<circle cx="50" cy="130" r="11" fill="#fff" stroke="#0b0b10" stroke-width="3"/><text x="50" y="104">Refine</text><text x="50" y="160" fill="#4b5563" font-size="10">analyst</text>
+<circle cx="120" cy="130" r="8" fill="#fff" stroke="#0b0b10" stroke-width="2" stroke-dasharray="3 2"/><text x="120" y="104">UI</text><text x="120" y="160" fill="#4b5563" font-size="10">nếu có giao diện</text>
+<circle cx="195" cy="130" r="11" fill="#fff" stroke="#0b0b10" stroke-width="3"/><text x="195" y="104">Design</text><text x="195" y="160" fill="#4b5563" font-size="10">architect</text>
+<circle cx="275" cy="130" r="11" fill="#fff" stroke="#0b0b10" stroke-width="3"/><text x="275" y="104">Build</text><text x="275" y="160" fill="#4b5563" font-size="10">coder</text>
+<circle cx="355" cy="130" r="11" fill="#fff" stroke="#0b0b10" stroke-width="3"/><text x="355" y="104">Test</text><text x="355" y="160" fill="#4b5563" font-size="10">tester</text>
+<circle cx="435" cy="130" r="11" fill="#fff" stroke="#0b0b10" stroke-width="3"/><text x="435" y="104">Review</text><text x="435" y="160" fill="#4b5563" font-size="10">reviewer</text>
+<circle cx="515" cy="130" r="11" fill="#fff" stroke="#0b0b10" stroke-width="3"/><text x="515" y="104">Judge</text><text x="515" y="160" fill="#4b5563" font-size="10">model khác coder</text>
+<circle cx="590" cy="130" r="11" fill="#fff" stroke="#0b0b10" stroke-width="3"/><text x="590" y="104">Docs</text><text x="590" y="160" fill="#4b5563" font-size="10">doc-writer</text>
+</g>
+<rect x="650" y="100" width="90" height="60" rx="6" fill="#0b0b10"/>
+<text x="695" y="126" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">DONE</text>
+<text x="695" y="144" font-size="10" fill="#bff0da" text-anchor="middle">done.py + guard</text>
+<path d="M512,168 C495,215 300,215 280,170"fill="none" stroke="#d6402b" stroke-width="2.5" marker-end="url(#ar)"/>
+<text x="400" y="232" font-size="11" fill="#d6402b" text-anchor="middle">test FAIL, review CẦN SỬA, triage accept → sửa, tối đa 3 vòng, rồi Blocked</text>
+<path d="M20,60 L230,60" stroke="#0b0b10" stroke-width="1" marker-end="url(#ag)"/>
+<text x="20" y="54" font-size="10.5" fill="#4b5563">Lối nhanh (≤1 điểm, R0/R1): bỏ Refine/UI/Design của agent, fix tối đa 2 vòng</text>
+</svg>
+<figcaption>Mỗi ga ghi một file trong <code>docs/aadd/stories/&lt;ID&gt;/</code>. Làm tiếp ở phiên sau thì bước nào đã có file hợp lệ và còn khớp diff được bỏ qua.</figcaption>
+</figure>
+
+<ol class="toc">
+<li>Gói gồm những gì</li><li>Cài đặt</li><li>Hai lối vào: V6 và V5</li><li>Các lệnh V5</li>
+<li>Một story đi qua những gì</li><li>Rủi ro R0/R1/R2</li><li>Chọn model và chấm chéo</li><li>Chốt Done</li>
+<li>Chặn bằng hook (mới ở 5.8)</li><li>Phân hệ kiểm chứng</li><li>Gỡ skill trùng</li><li>Giới hạn</li>
+</ol>
+
+<h2>1. Gói gồm những gì</h2>
+<figure>
+<svg viewBox="0 0 760 270" role="img" aria-label="Thành phần: người dùng gọi skill aadd-v6 hoặc aadd-v5; skill điều phối 9 agent aadd2; agent dùng runtime và ghi vào docs/aadd; hook guard đứng trước mọi công cụ">
+<defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#0b0b10"/></marker></defs>
+<g font-size="12" fill="#0b0b10">
+<rect x="10" y="20" width="130" height="50" rx="6" fill="#fff" stroke="#0b0b10" stroke-width="1.5"/><text x="75" y="42" text-anchor="middle" font-weight="700">Bạn</text><text x="75" y="58" text-anchor="middle" font-size="10">mô tả, duyệt, bấm thử</text>
+<rect x="190" y="10" width="170" height="34" rx="6" fill="#00a862"/><text x="275" y="32" text-anchor="middle" fill="#fff" font-weight="700">aadd-v6 (lối nhanh)</text>
+<rect x="190" y="52" width="170" height="34" rx="6" fill="#0b0b10"/><text x="275" y="74" text-anchor="middle" fill="#fff" font-weight="700">aadd-v5 (đủ lệnh)</text>
+<rect x="190" y="94" width="170" height="30" rx="6" fill="#fff" stroke="#0b0b10" stroke-dasharray="4 3"/><text x="275" y="114" text-anchor="middle" font-size="11">aadd-verify (tùy chọn)</text>
+<rect x="410" y="20" width="340" height="96" rx="6" fill="#eafaf2" stroke="#00a862"/>
+<text x="420" y="40" font-weight="700">9 agent aadd2-* (+ orchestrator)</text>
+<text x="420" y="60" font-size="11">analyst · architect · ux-designer · coder</text>
+<text x="420" y="78" font-size="11">tester · reviewer (kiêm judge) · doc-writer</text>
+<text x="420" y="96" font-size="11">devops · researcher</text>
+<rect x="190" y="170" width="250" height="86" rx="6" fill="#fff" stroke="#0b0b10" stroke-width="1.5"/>
+<text x="200" y="190" font-weight="700">.aadd/runtime + .aadd/modules</text>
+<text x="200" y="208" font-size="11">route.py · models.py · eval.py · done.py</text>
+<text x="200" y="225" font-size="11">guard.py · skill_dedupe.py · 43 module</text>
+<text x="200" y="242" font-size="11">claude-settings.json (mẫu quyền)</text>
+<rect x="480" y="170" width="270" height="86" rx="6" fill="#fff" stroke="#0b0b10" stroke-width="1.5"/>
+<text x="490" y="190" font-weight="700">docs/aadd/ trong dự án</text>
+<text x="490" y="208" font-size="11">VISION · ARCHITECTURE · BACKLOG · DOD</text>
+<text x="490" y="225" font-size="11">DECISIONS · LEARNINGS · sprints/ · stories/</text>
+<text x="490" y="242" font-size="11">nguồn sự thật duy nhất giữa các phiên</text>
+</g>
+<g stroke="#0b0b10" stroke-width="1.5" fill="none">
+<line x1="140" y1="45" x2="186" y2="30" marker-end="url(#a2)"/><line x1="140" y1="45" x2="186" y2="68" marker-end="url(#a2)"/>
+<line x1="360" y1="50" x2="406" y2="60" marker-end="url(#a2)"/>
+<line x1="500" y1="116" x2="360" y2="166" marker-end="url(#a2)"/><line x1="620" y1="116" x2="620" y2="166" marker-end="url(#a2)"/>
+</g>
+<text x="440" y="150" font-size="10.5" fill="#4b5563">chạy script</text><text x="628" y="150" font-size="10.5" fill="#4b5563">ghi file</text>
+</svg>
+<figcaption>Skill điều phối, agent làm việc, runtime kiểm tra, file trong <code>docs/aadd/</code> giữ trạng thái.</figcaption>
+</figure>
+
+<h2>2. Cài đặt</h2>
+<p>Cần Python 3.10+ và Git. Giải nén <code>AADD-5.8.zip</code>, mở PowerShell trong thư mục <code>AADD-5.8</code>.</p>
+<h3>Bước 1. Chạy test của gói</h3>
+<pre>python -B -m unittest discover -s tests</pre>
+<p>Trên một số máy có 2 test báo lỗi do môi trường (thiếu <code>npm</code>; máy đã cài nhiều skill trong <code>~/.claude</code>). Hai lỗi này có từ 5.7, không ảnh hưởng cài đặt.</p>
+<h3>Bước 2. Cài cho mọi dự án (khuyên dùng)</h3>
+<pre>python install.py $HOME --no-codex                 # xem trước, không ghi gì
+python install.py $HOME --no-codex --apply         # cài thật
+python install.py $HOME --no-codex --with-suite --apply   # kèm phân hệ kiểm chứng</pre>
+<p>Máy đã có bản 5.x: thêm <code>--upgrade</code>. Installer chỉ thay file còn đúng hash bản cũ và dừng khi gặp file bạn đã sửa. Bản sao lưu ở <code>~/.aadd/backups/</code>; khôi phục bằng <code>python install.py $HOME --restore &lt;thư mục backup&gt; --apply</code>. Dùng cả Codex thì bỏ <code>--no-codex</code> (adapter Codex vẫn là bản 5.6).</p>
+<p>Cài cho một dự án: <code>python install.py ĐƯỜNG_DẪN_DỰ_ÁN --apply</code>. Bản trong dự án thắng bản ở cấp người dùng.</p>
+<h3>Bước 3. Bật chặn bằng hook (một lần cho mỗi dự án)</h3>
+<p>Chép nội dung <code>~/.aadd/runtime/claude-settings.json</code> vào <code>.claude/settings.json</code> của dự án. Cài ở cấp người dùng thì sửa lệnh hook thành đường dẫn tuyệt đối, ví dụ <code>python "C:/Users/&lt;tên&gt;/.aadd/runtime/guard.py"</code>. Mở phiên Claude Code <b>mới</b> tại đúng thư mục dự án để hook có hiệu lực. Xem mục 9.</p>
+
+<h2>3. Hai lối vào: V6 và V5</h2>
+<table>
+<tr><th></th><th>aadd-v6</th><th>aadd-v5</th></tr>
+<tr><td>Dành cho</td><td>Người không đọc code, nghiệm thu bằng bấm thử</td><td>Người muốn điều khiển từng bước: sprint, duyệt, retro</td></tr>
+<tr><td>Bắt đầu</td><td>Mở Claude Code trong thư mục trống, gõ<br><code>Dùng V6. &lt;mô tả sản phẩm&gt;</code></td><td><code>/aadd-v5 setup</code> → <code>init &lt;mô tả&gt;</code> → <code>plan</code> → <code>next</code></td></tr>
+<tr><td>Duyệt</td><td>Câu yêu cầu của bạn là phê duyệt story đầu; "làm tiếp" duyệt story kế</td><td>Dừng chờ bạn duyệt backlog và sprint</td></tr>
+<tr><td>Song song</td><td>Tự chia việc độc lập cho tối đa 4 subagent</td><td>Coder song song khi task không chung file</td></tr>
+<tr><td>Câu nói khác</td><td>"làm tiếp", "tình hình thế nào", "tổng kết"</td><td>Các lệnh ở mục 4</td></tr>
+<tr><td>Yêu cầu</td><td>Cài ở <code>~</code>; có skill <code>verification-before-completion</code> và <code>systematic-debugging</code> (bộ superpowers)</td><td>Cài ở <code>~</code> hoặc trong dự án</td></tr>
+</table>
+<p>V6 ghi dòng <code>AADD: 6</code> vào <code>CLAUDE.md</code>. Dự án đã khai báo bản khác (ví dụ <code>AADD: 5.6</code>) giữ nguyên bản đó.</p>
+
+<h2>4. Các lệnh V5</h2>
+<table>
+<tr><th>Lệnh</th><th>Làm gì</th></tr>
+<tr><td><code>/aadd-v5 setup</code></td><td>Chọn gói model pro, max hoặc ultra (hoặc tự mô tả)</td></tr>
+<tr><td><code>init &lt;mô tả&gt;</code></td><td>Viết VISION, DOD, ARCHITECTURE, (DESIGN_SYSTEM), BACKLOG; dừng chờ bạn duyệt</td></tr>
+<tr><td><code>plan [điểm]</code></td><td>Lập sprint, mặc định 13 điểm; ghi <code>Pending approval</code> tới khi bạn duyệt</td></tr>
+<tr><td><code>next [ID]</code></td><td>Làm trọn một story (mục 5). Dùng với <code>/loop</code> để chạy lần lượt cả sprint</td></tr>
+<tr><td><code>judge [ID]</code></td><td>Cho một model khác chấm lại story đã build ("ship được chưa?")</td></tr>
+<tr><td><code>status</code></td><td>Tối đa 6 dòng: Done, đang làm, tiếp theo, Blocked và việc bạn cần làm</td></tr>
+<tr><td><code>review</code></td><td>Sprint review: chạy toàn bộ test, release notes, REVIEW.md; hỏi bạn trước khi deploy</td></tr>
+<tr><td><code>retro</code></td><td>RETRO.md và quy tắc mới vào LEARNINGS.md (đưa vào mọi brief sau)</td></tr>
+<tr><td><code>audit · handoff · doctor · migrate</code></td><td>Báo cáo bảo mật chỉ đọc; brief bàn giao; kiểm file, công cụ, quyền; đề xuất chuyển từ bản cũ</td></tr>
+<tr><td><code>dedupe · discover</code></td><td>Tìm skill trùng chức năng (mục 11); tìm và cài skill mới qua kho đã duyệt</td></tr>
+</table>
+
+<h2 class="page">5. Một story đi qua những gì</h2>
+<p>Mở đầu, orchestrator chạy <code>route.py</code> để lấy mức rủi ro và module cần đọc, ghi commit hiện tại vào <code>stories/&lt;ID&gt;/BASELINE</code>, rồi gửi bạn 5 dòng: mục tiêu, AC chính, điều không được hỏng, rủi ro, model của coder và judge.</p>
+<table>
+<tr><th>Bước</th><th>Ai</th><th>Ra file</th><th>Điểm cần biết</th></tr>
+<tr><td>Refine</td><td>analyst</td><td>requirements.md</td><td>Mỗi AC dạng <code>Khi &lt;làm gì&gt; thì &lt;thấy gì&gt;</code>. Câu hỏi mở → Blocked, làm story khác</td></tr>
+<tr><td>UI</td><td>ux-designer</td><td>ui.md</td><td>Chỉ khi có giao diện và DESIGN_SYSTEM.md</td></tr>
+<tr><td>Design</td><td>architect</td><td>design.md</td><td>Hợp đồng dữ liệu, kế hoạch test, điều không được hỏng. Đổi schema: migration thêm trước bỏ sau và dữ liệu mẫu bản trước. R2 thêm threat model</td></tr>
+<tr><td>Build</td><td>coder</td><td>code + unit test</td><td>Có giao diện: nhắn bạn cách mở bản bấm thử ngay khi luồng chính chạy</td></tr>
+<tr><td>Test</td><td>tester</td><td>test-report.md</td><td>Test của điều không được hỏng phải được thấy đỏ một lần trên bản sao có lỗi. Ghi commit và môi trường đã test</td></tr>
+<tr><td>Review</td><td>reviewer</td><td>review.md</td><td>APPROVE hoặc CẦN SỬA, mỗi phát hiện có kịch bản gây lỗi</td></tr>
+<tr><td>Judge</td><td>reviewer, model khác</td><td>judge-N.md, triage.md</td><td>Pro 1 vòng, max 2, ultra 3; R2 tối thiểu 2</td></tr>
+<tr><td>Fix</td><td>coder</td><td>—</td><td>Tối đa 3 vòng. Cùng một lỗi hỏng lần 2 → xem lại cách tái hiện, môi trường, giả thuyết trước khi sửa tiếp</td></tr>
+<tr><td>Docs</td><td>doc-writer</td><td>README, ví dụ</td><td>Tester chạy thật từng ví dụ</td></tr>
+<tr><td>Done</td><td>orchestrator</td><td>tu-kiem.md</td><td>Mục 8</td></tr>
+</table>
+<div class="band"><b>Cách tự kiểm trong 2 phút.</b> Cuối mỗi story bạn nhận <code>tu-kiem.md</code> viết bằng lời thường: mở gì, bấm gì, phải thấy gì (gắn với từng AC), AI đã chạy gì, phần nào cần bạn bấm thử, phần nào đang là dữ liệu giả.</div>
+<h3>Nâng cấp app mà không mất dữ liệu (mới ở 5.8)</h3>
+<figure>
+<svg viewBox="0 0 760 200" role="img" aria-label="Thư mục code được thay khi cài bản mới; thư mục dữ liệu nằm ngoài và được giữ; khi khởi động app sao lưu rồi chạy migration nâng phiên bản schema">
+<defs><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#0b0b10"/></marker></defs>
+<g font-size="12" fill="#0b0b10">
+<rect x="10" y="20" width="220" height="150" rx="6" fill="#fff" stroke="#0b0b10" stroke-width="1.5"/>
+<text x="22" y="42" font-weight="700">Thư mục app (code)</text>
+<text x="22" y="64" font-size="11">frontend/ · backend/</text><text x="22" y="82" font-size="11">database/migrations/</text><text x="22" y="100" font-size="11">infra/</text>
+<rect x="22" y="118" width="196" height="40" rx="4" fill="#fdf0ee"/><text x="120" y="135" text-anchor="middle" font-size="11" fill="#d6402b">cài bản mới: thay toàn bộ</text><text x="120" y="151" text-anchor="middle" font-size="10.5" fill="#d6402b">không chứa dữ liệu người dùng</text>
+<rect x="300" y="60" width="170" height="70" rx="6" fill="#0b0b10"/><text x="385" y="86" text-anchor="middle" fill="#fff" font-weight="700">Khởi động app</text><text x="385" y="104" text-anchor="middle" fill="#bff0da" font-size="10.5">1. sao lưu  2. migration</text><text x="385" y="120" text-anchor="middle" fill="#bff0da" font-size="10.5">schema v3 → v4</text>
+<rect x="540" y="20" width="210" height="150" rx="6" fill="#eafaf2" stroke="#00a862" stroke-width="1.5"/>
+<text x="552" y="42" font-weight="700">Thư mục dữ liệu (ngoài code)</text>
+<text x="552" y="64" font-size="11">app.db  (schema_version = 4)</text><text x="552" y="82" font-size="11">uploads/ · config người dùng</text><text x="552" y="100" font-size="11">backups/app-v3-….db</text>
+<rect x="552" y="118" width="186" height="40" rx="4" fill="#fff"/><text x="645" y="135" text-anchor="middle" font-size="11" fill="#00a862">giữ nguyên khi nâng cấp</text><text x="645" y="151" text-anchor="middle" font-size="10.5" fill="#4b5563">dữ liệu mới hơn app → từ chối mở</text>
+</g>
+<line x1="230" y1="95" x2="296" y2="95" stroke="#0b0b10" stroke-width="2" marker-end="url(#a5)"/>
+<line x1="470" y1="95" x2="536" y2="95" stroke="#0b0b10" stroke-width="2" marker-end="url(#a5)"/>
+<text x="263" y="88" font-size="10.5" fill="#4b5563" text-anchor="middle">chạy</text><text x="503" y="88" font-size="10.5" fill="#4b5563" text-anchor="middle">nâng cấp</text>
+</svg>
+<figcaption>Mục <code>## Bố cục dữ liệu</code> của ARCHITECTURE.md ghi đúng sơ đồ này cho dự án của bạn.</figcaption>
+</figure>
+<ul>
+<li><b>ARCHITECTURE.md</b> bắt buộc có mục Bố cục dữ liệu: code chia tầng, dữ liệu người dùng nằm ngoài thư mục code, phiên bản schema lưu trong dữ liệu, migration tự chạy khi khởi động (chạy lại vẫn an toàn), sao lưu trước migration.</li>
+<li><b>Story đổi schema</b> (file trong <code>migrations/</code>, <code>schema</code>, <code>.sql</code>): tester dựng dữ liệu mẫu của bản trước, chạy migration, mở bằng app mới, đếm bản ghi, chạy migration lần hai, rồi ghi <code>- upgrade từ &lt;bản&gt;: PASS — …</code>.</li>
+<li><b>done.py chặn Done</b> nếu story đổi schema mà dòng <code>upgrade</code> cuối cùng không phải PASS.</li>
+</ul>
+<p><b>Lối nhanh</b> cho story ≤ 1 điểm, R0/R1, không đụng đăng nhập, phân quyền, secret, schema, API ngoài, thư viện mới hay hạ tầng: orchestrator tự viết requirements gọn, rồi coder → tester → reviewer tuần tự, judge một vòng, Done vẫn qua đủ chốt.</p>
+
+<h2>6. Rủi ro R0 / R1 / R2</h2>
+<table>
+<tr><th>Mức</th><th>Là gì</th><th>Hệ quả</th></tr>
+<tr><td>R0</td><td>Tài liệu, hiển thị không ảnh hưởng logic</td><td>Dùng model nhanh</td></tr>
+<tr><td>R1</td><td>Logic thông thường</td><td>Đường thường hoặc lối nhanh</td></tr>
+<tr><td>R2</td><td>Đăng nhập, dữ liệu nhạy cảm, API, migration, dependency, đồng bộ offline, hạ tầng, nghiệp vụ hậu quả nặng</td><td>Không lối nhanh; threat model; review bảo mật độc lập; judge phải là model khác (<code>independent</code>); tối thiểu 2 vòng judge</td></tr>
+</table>
+<p><code>route.py</code> nhận cả tiếng Việt có dấu hoặc không: "đăng nhập", "tài khoản", "vai trò", "sao lưu", "khôi phục", "thông tin cá nhân" đẩy story lên R2. Không chắc thì chọn R2; orchestrator chỉ được nâng, không được hạ.</p>
+
+<h2>7. Chọn model và chấm chéo</h2>
+<table>
+<tr><th>Vai trò</th><th>pro</th><th>max</th><th>ultra</th></tr>
+<tr><td>coder</td><td>sonnet</td><td>opus</td><td>opus</td></tr>
+<tr><td>architect</td><td>opus</td><td>opus</td><td>fable</td></tr>
+<tr><td>reviewer</td><td>opus</td><td>opus</td><td>fable</td></tr>
+<tr><td>judge</td><td>opus</td><td>fable</td><td>fable</td></tr>
+<tr><td>doc-writer</td><td>haiku</td><td>haiku</td><td>sonnet</td></tr>
+</table>
+<p>Quy tắc: R2 nâng vai trò quan trọng lên ít nhất opus; R0 dùng model nhanh; coder sửa tới lần 3 thì nâng một bậc; judge không bao giờ trùng model với coder, không còn model khác thì ghi rõ <b>self-review</b>. Đổi gói: <code>python ~/.aadd/runtime/models.py set --plan max --role doc-writer=sonnet</code>; xem: <code>models.py show</code>.</p>
+<p>Judge chỉ đọc yêu cầu, thiết kế, diff và sản phẩm đang chạy, không đọc báo cáo của coder. Mỗi vòng ngồi một "ghế" khác (code → tester → ship), viết nghi vấn trước khi chạy, mỗi nghi vấn có bằng chứng. Orchestrator triage từng phát hiện; <code>eval.py</code> từ chối file thiếu hình thức.</p>
+
+<h2 class="page">8. Chốt Done</h2>
+<p>Story chỉ thành Done khi <code>python .aadd/runtime/done.py &lt;ID&gt;</code> trả mã 0. Mã 4 kèm danh sách còn thiếu.</p>
+<div class="cols">
+<div><h3>done.py kiểm</h3><ul>
+<li>Có đủ requirements, test-report, review, judge-N, triage, tu-kiem</li>
+<li><code>eval.py judge</code> và <code>eval.py triage</code> qua</li>
+<li><b>Mới 5.8:</b> mọi AC ở dạng <code>Khi … thì …</code> hoặc Given/When/Then</li>
+<li><b>Mới 5.8:</b> file test không bị xóa hay bớt dòng so với BASELINE, trừ khi DECISIONS.md có dòng chứa ID story và "xóa test" nêu lý do</li>
+<li><b>Mới 5.8:</b> story đổi schema/migration phải có kiểm tra <code>upgrade</code> PASS</li>
+<li>Cảnh báo, không chặn: AC có từ mơ hồ (nhanh, đẹp, ổn…) không kèm số đo</li>
+</ul></div>
+<div><h3>gate.py (khi cài suite)</h3><ul>
+<li><b>PASS</b>: đạt</li>
+<li><b>PASS_WITH_GAPS</b> (mã 3): có mục miễn, giao diện chưa kiểm hoặc độ phủ chưa xác minh; Done chỉ khi bạn chấp nhận từng mục, ghi vào DECISIONS.md</li>
+<li><b>BLOCKED</b>: còn FAIL/NOT_RUN, thiếu AC trong kết quả, thiếu lần đỏ rồi xanh, review chưa APPROVE, judge/triage không qua</li>
+</ul></div>
+</div>
+<div class="band"><b>Ví dụ AC.</b> "Kết nối lại thành công" bị từ chối vì không nói thấy gì. "Khi mất mạng rồi nối lại thì người chơi vẫn ở đúng phòng và mỗi sự kiện chỉ được xử lý một lần" qua được, và tester biết phải kiểm gì.</div>
+
+<h2>9. Chặn bằng hook (mới ở 5.8)</h2>
+<p>POLICY.md dặn "không push, không xóa test, không tự ghi Done" nhưng đó chỉ là chữ. Hook <code>guard.py</code> chạy <b>trước</b> mỗi lệnh Bash, PowerShell, Edit, Write của agent; trả mã 2 là Claude Code hủy thao tác và đưa lý do cho agent.</p>
+<figure>
+<svg viewBox="0 0 760 210" role="img" aria-label="Agent gửi thao tác, hook guard.py kiểm; thao tác hợp lệ tới công cụ, thao tác vi phạm bị trả về kèm lý do">
+<defs><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#0b0b10"/></marker>
+<marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#d6402b"/></marker></defs>
+<g font-size="12" fill="#0b0b10">
+<rect x="10" y="60" width="140" height="60" rx="6" fill="#fff" stroke="#0b0b10" stroke-width="1.5"/><text x="80" y="86" text-anchor="middle" font-weight="700">Agent</text><text x="80" y="104" text-anchor="middle" font-size="10.5">Bash · Edit · Write</text>
+<rect x="250" y="40" width="190" height="100" rx="6" fill="#0b0b10"/><text x="345" y="72" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">guard.py</text><text x="345" y="92" text-anchor="middle" fill="#bff0da" font-size="10.5">hook PreToolUse</text><text x="345" y="110" text-anchor="middle" fill="#bff0da" font-size="10.5">+ permissions.deny</text>
+<rect x="560" y="20" width="190" height="56" rx="6" fill="#eafaf2" stroke="#00a862" stroke-width="1.5"/><text x="655" y="44" text-anchor="middle" font-weight="700">Công cụ chạy</text><text x="655" y="62" text-anchor="middle" font-size="10.5">thao tác hợp lệ</text>
+<rect x="560" y="104" width="190" height="56" rx="6" fill="#fdf0ee" stroke="#d6402b" stroke-width="1.5"/><text x="655" y="128" text-anchor="middle" font-weight="700" fill="#d6402b">Bị hủy</text><text x="655" y="146" text-anchor="middle" font-size="10.5">lý do trả về agent</text>
+</g>
+<line x1="150" y1="90" x2="246" y2="90" stroke="#0b0b10" stroke-width="2" marker-end="url(#a3)"/>
+<line x1="440" y1="70" x2="556" y2="50" stroke="#0b0b10" stroke-width="2" marker-end="url(#a3)"/>
+<line x1="440" y1="110" x2="556" y2="130" stroke="#d6402b" stroke-width="2" marker-end="url(#a4)"/>
+<text x="498" y="52" font-size="10.5" fill="#4b5563" text-anchor="middle">mã 0</text><text x="498" y="138" font-size="10.5" fill="#d6402b" text-anchor="middle">mã 2</text>
+<text x="20" y="190" font-size="11" fill="#4b5563">Chặn sơ suất của agent. Agent cố tình lách (python -c, file .py tự viết) vẫn ghi được file: chốt cuối là done.py và bạn.</text>
+</svg>
+<figcaption>Hook chạy ngoài tầm sửa của agent: nó không thể tự tắt vì sửa <code>.claude/settings.json</code> và <code>.aadd/</code> cũng bị chặn.</figcaption>
+</figure>
+<table>
+<tr><th>Bị chặn</th><th>Vẫn được</th></tr>
+<tr><td>Ghi <code>Done</code> cho story vào SPRINT.md/BACKLOG.md khi done.py chưa qua</td><td>Sửa SPRINT.md các chỗ khác</td></tr>
+<tr><td>Xóa file trong <code>test/ tests/ spec/ __tests__/</code> bằng rm, del, git rm, Remove-Item</td><td>Xóa file khác; sửa test bằng Edit</td></tr>
+<tr><td><code>git push</code>, <code>reset --hard</code>, <code>--no-verify</code>, <code>rm -rf</code>, npm/pip install, npx, curl, wget</td><td>git status, diff, commit; chạy test</td></tr>
+<tr><td>Sửa DOD.md, <code>.claude/settings*.json</code>, <code>.aadd/</code></td><td>Sửa code và docs/aadd khác</td></tr>
+<tr><td><code>python</code> trần, <code>python -</code>, <code>python &lt;&lt;EOF</code></td><td><code>python file.py</code>, <code>-c</code>, <code>-m</code>, <code>--version</code></td></tr>
+</table>
+<div class="band warn"><b>Khi bị chặn nhầm.</b> Bạn tự gõ lệnh đó trong terminal của mình, hoặc bỏ dòng tương ứng trong <code>.claude/settings.json</code>. Hook cần <code>python</code> trong PATH (máy chỉ có <code>python3</code> thì sửa lệnh hook). Codex không đọc file settings này.</div>
+
+<h2>10. Phân hệ kiểm chứng (tùy chọn)</h2>
+<p>Cài bằng <code>--with-suite</code>. Không cài thì lõi giữ nguyên và không tốn thêm token. Mặc định chỉ dùng <code>gate</code>.</p>
+<table>
+<tr><th>Công cụ</th><th>Bật khi</th><th>Làm gì</th></tr>
+<tr><td><code>gate.py story &lt;ID&gt;</code></td><td>Mọi story, ngay trước Done</td><td>Đọc kết quả lần cuối của từng kiểm tra, trả PASS / PASS_WITH_GAPS / BLOCKED</td></tr>
+<tr><td><code>ledger.py</code> + <code>modelcheck.py</code></td><td>Logic có trạng thái hoặc tiền: duyệt, phân quyền, thanh toán, parser, đồng bộ</td><td>Thuộc tính gắn hash code, phải đỏ một lần; duyệt mọi trạng thái của mô hình nhỏ</td></tr>
+<tr><td><code>ui_check.mjs</code></td><td>Story có ui.md và dự án có Playwright</td><td>5 kích thước màn hình: tràn ngang, ảnh hỏng, lỗi console, nút quá nhỏ</td></tr>
+<tr><td><code>report.py sprint &lt;N&gt;</code></td><td>Cuối sprint, cùng <code>review</code></td><td>REPORT.html dựng từ file bằng chứng</td></tr>
+<tr><td><code>overnight.py</code></td><td>Bạn nói rõ muốn chạy khi vắng mặt</td><td>Tối đa 12 giờ, phạm vi cố định, tự dừng khi đổi nhánh, sửa ngoài phạm vi hoặc có dấu hiệu push</td></tr>
+</table>
+
+<h2>11. Gỡ skill trùng chức năng</h2>
+<p>Đã cài bộ skill khác làm cùng việc thì hai bộ cùng nạp sẽ tốn token. Rà và gỡ an toàn, không xóa vĩnh viễn:</p>
+<pre>python ~/.aadd/runtime/skill_dedupe.py scan --out plan.json
+python ~/.aadd/runtime/skill_dedupe.py apply --plan plan.json --only &lt;tên&gt;          # xem trước
+python ~/.aadd/runtime/skill_dedupe.py apply --plan plan.json --only &lt;tên&gt; --apply
+python ~/.aadd/runtime/skill_dedupe.py restore ~/.aadd/backups/skills-&lt;thời điểm&gt; --apply</pre>
+<p>Mục bị gỡ chuyển vào <code>~/.aadd/backups/</code>. Skill của plugin chỉ được báo; tắt bằng <code>/plugin</code>. Trong Claude Code: <code>/aadd-v5 dedupe</code>.</p>
+
+<h2>12. Giới hạn</h2>
+<ul>
+<li>Chưa chạy trọn một dự án trong phiên Claude Code thật với 5.8; hook guard đã thử bằng dữ liệu giả lập và 122 unit test (120 đạt, 2 lỗi môi trường có từ 5.7).</li>
+<li>Adapter Codex đã lên 5.8 và dùng <code>done.py</code>, nhưng không có hook <code>guard.py</code>: chặn lệnh nguy hiểm dựa vào chế độ sandbox/duyệt lệnh của Codex.</li>
+<li>Claude Code cho chọn model theo agent nhưng không cho chọn effort riêng.</li>
+<li><code>eval.py</code> kiểm hình thức của bằng chứng, không chạy lại bằng chứng. Judge cùng hãng vẫn chung một phần điểm mù.</li>
+<li>Sandbox, bảo vệ nhánh và CI chặn merge phải cấu hình ở máy chạy và Git host; AADD chỉ cung cấp mẫu (<code>docs/FIELD-TEST.md</code>, <code>examples/ci/</code>).</li>
+</ul>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,65 @@
+{
+  "checks": {
+    "test": {
+      "argv": [
+        "/protected/bin/test-adapter"
+      ],
+      "executable_sha256": "REPLACE_WITH_APPROVED_SHA256",
+      "timeout": 300
+    },
+    "secret_history": {
+      "argv": [
+        "/protected/bin/secret_history-adapter"
+      ],
+      "executable_sha256": "REPLACE_WITH_APPROVED_SHA256",
+      "timeout": 300,
+      "report": "gitleaks"
+    },
+    "secret_tree": {
+      "argv": [
+        "/protected/bin/secret_tree-adapter"
+      ],
+      "executable_sha256": "REPLACE_WITH_APPROVED_SHA256",
+      "timeout": 300,
+      "report": "gitleaks"
+    },
+    "sast": {
+      "argv": [
+        "/protected/bin/sast-adapter"
+      ],
+      "executable_sha256": "REPLACE_WITH_APPROVED_SHA256",
+      "timeout": 300,
+      "report": "semgrep"
+    },
+    "dependency": {
+      "argv": [
+        "/protected/bin/dependency-adapter"
+      ],
+      "executable_sha256": "REPLACE_WITH_APPROVED_SHA256",
+      "timeout": 300,
+      "report": "trivy-dependency"
+    },
+    "config": {
+      "argv": [
+        "/protected/bin/config-adapter"
+      ],
+      "executable_sha256": "REPLACE_WITH_APPROVED_SHA256",
+      "timeout": 300,
+      "report": "trivy-config"
+    },
+    "negative_test": {
+      "argv": [
+        "/protected/bin/negative_test-adapter"
+      ],
+      "executable_sha256": "REPLACE_WITH_APPROVED_SHA256",
+      "timeout": 300
+    },
+    "regression": {
+      "argv": [
+        "/protected/bin/regression-adapter"
+      ],
+      "executable_sha256": "REPLACE_WITH_APPROVED_SHA256",
+      "timeout": 300
+    }
+  }
+}

@@ -1,0 +1,1 @@
+{"checks":{"test":{"argv":["python","-m","unittest","discover","-s","tests"],"timeout":300},"secret_history":{"argv":["gitleaks","git","--redact","--exit-code","1"]},"secret_tree":{"argv":["gitleaks","dir","--redact","--exit-code","1","."]},"sast":{"argv":["semgrep","scan","--config",".aadd/semgrep.yml","--error","--metrics","off"]}}}

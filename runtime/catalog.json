@@ -1,0 +1,402 @@
+{
+  "security-source": {
+    "keywords": [
+      "injection",
+      "xss",
+      "ssrf",
+      "source"
+    ],
+    "path": "modules/security-source.md"
+  },
+  "security-auth": {
+    "keywords": [
+      "auth",
+      "login",
+      "session",
+      "rbac",
+      "permission"
+    ],
+    "path": "modules/security-auth.md"
+  },
+  "security-api": {
+    "keywords": [
+      "api",
+      "endpoint",
+      "webhook"
+    ],
+    "path": "modules/security-api.md"
+  },
+  "security-data": {
+    "keywords": [
+      "database",
+      "privacy",
+      "secret data"
+    ],
+    "path": "modules/security-data.md"
+  },
+  "security-secrets": {
+    "keywords": [
+      "secret",
+      "credential",
+      "token",
+      "key"
+    ],
+    "path": "modules/security-secrets.md"
+  },
+  "security-dependency": {
+    "keywords": [
+      "dependency",
+      "package",
+      "lockfile",
+      "supply chain"
+    ],
+    "path": "modules/security-dependency.md"
+  },
+  "security-infra": {
+    "keywords": [
+      "infra",
+      "deploy",
+      "tls",
+      "cloud",
+      "config"
+    ],
+    "path": "modules/security-infra.md"
+  },
+  "security-container": {
+    "keywords": [
+      "docker",
+      "container",
+      "image"
+    ],
+    "path": "modules/security-container.md"
+  },
+  "security-agent": {
+    "keywords": [
+      "agent",
+      "mcp",
+      "prompt",
+      "ai"
+    ],
+    "path": "modules/security-agent.md"
+  },
+  "security-threat": {
+    "keywords": [
+      "threat",
+      "security",
+      "auth",
+      "privacy"
+    ],
+    "path": "modules/security-threat.md"
+  },
+  "security-pentest": {
+    "keywords": [
+      "pentest",
+      "audit",
+      "security"
+    ],
+    "path": "modules/security-pentest.md"
+  },
+  "security-remediation": {
+    "keywords": [
+      "vulnerability",
+      "security",
+      "fix"
+    ],
+    "path": "modules/security-remediation.md"
+  },
+  "architecture-layout": {
+    "keywords": [
+      "architecture",
+      "structure",
+      "repo",
+      "frontend",
+      "backend",
+      "infra"
+    ],
+    "path": "modules/architecture-layout.md"
+  },
+  "architecture-boundaries": {
+    "keywords": [
+      "module",
+      "architecture",
+      "dependency"
+    ],
+    "path": "modules/architecture-boundaries.md"
+  },
+  "architecture-contracts": {
+    "keywords": [
+      "api",
+      "schema",
+      "contract"
+    ],
+    "path": "modules/architecture-contracts.md"
+  },
+  "architecture-drift": {
+    "keywords": [
+      "architecture",
+      "refactor",
+      "debt"
+    ],
+    "path": "modules/architecture-drift.md"
+  },
+  "engineering-reuse": {
+    "keywords": [
+      "feature",
+      "code",
+      "refactor"
+    ],
+    "path": "modules/engineering-reuse.md"
+  },
+  "engineering-clean": {
+    "keywords": [
+      "code",
+      "feature",
+      "refactor"
+    ],
+    "path": "modules/engineering-clean.md"
+  },
+  "engineering-refactor": {
+    "keywords": [
+      "refactor",
+      "cleanup"
+    ],
+    "path": "modules/engineering-refactor.md"
+  },
+  "engineering-errors": {
+    "keywords": [
+      "error",
+      "exception",
+      "code"
+    ],
+    "path": "modules/engineering-errors.md"
+  },
+  "engineering-concurrency": {
+    "keywords": [
+      "concurrency",
+      "race",
+      "offline",
+      "sync"
+    ],
+    "path": "modules/engineering-concurrency.md"
+  },
+  "engineering-integrity": {
+    "keywords": [
+      "database",
+      "transaction",
+      "data"
+    ],
+    "path": "modules/engineering-integrity.md"
+  },
+  "engineering-migration": {
+    "keywords": [
+      "migration",
+      "schema",
+      "database"
+    ],
+    "path": "modules/engineering-migration.md"
+  },
+  "engineering-performance": {
+    "keywords": [
+      "performance",
+      "slow",
+      "latency"
+    ],
+    "path": "modules/engineering-performance.md"
+  },
+  "engineering-observability": {
+    "keywords": [
+      "logging",
+      "metrics",
+      "tracing",
+      "incident"
+    ],
+    "path": "modules/engineering-observability.md"
+  },
+  "engineering-accessibility": {
+    "keywords": [
+      "ui",
+      "frontend",
+      "accessibility"
+    ],
+    "path": "modules/engineering-accessibility.md"
+  },
+  "qa-debug": {
+    "keywords": [
+      "bug",
+      "fix",
+      "error",
+      "debug"
+    ],
+    "path": "modules/qa-debug.md"
+  },
+  "qa-test": {
+    "keywords": [
+      "test",
+      "feature",
+      "code",
+      "fix"
+    ],
+    "path": "modules/qa-test.md"
+  },
+  "qa-regression": {
+    "keywords": [
+      "release",
+      "refactor",
+      "fix"
+    ],
+    "path": "modules/qa-regression.md"
+  },
+  "qa-review": {
+    "keywords": [
+      "review",
+      "release",
+      "code"
+    ],
+    "path": "modules/qa-review.md"
+  },
+  "context-navigation": {
+    "keywords": [
+      "context",
+      "token",
+      "code"
+    ],
+    "path": "modules/context-navigation.md"
+  },
+  "context-budget": {
+    "keywords": [
+      "token",
+      "budget",
+      "context"
+    ],
+    "path": "modules/context-budget.md"
+  },
+  "context-checkpoint": {
+    "keywords": [
+      "resume",
+      "compact",
+      "context"
+    ],
+    "path": "modules/context-checkpoint.md"
+  },
+  "product-requirements": {
+    "keywords": [
+      "prd",
+      "requirement",
+      "feature"
+    ],
+    "path": "modules/product-requirements.md"
+  },
+  "product-agile": {
+    "keywords": [
+      "sprint",
+      "backlog",
+      "plan"
+    ],
+    "path": "modules/product-agile.md"
+  },
+  "git-scope": {
+    "keywords": [
+      "git",
+      "merge",
+      "code"
+    ],
+    "path": "modules/git-scope.md"
+  },
+  "devops-ci": {
+    "keywords": [
+      "ci",
+      "release",
+      "deploy"
+    ],
+    "path": "modules/devops-ci.md"
+  },
+  "devops-release": {
+    "keywords": [
+      "release",
+      "deploy",
+      "rollback"
+    ],
+    "path": "modules/devops-release.md"
+  },
+  "knowledge-adr": {
+    "keywords": [
+      "decision",
+      "architecture",
+      "docs"
+    ],
+    "path": "modules/knowledge-adr.md"
+  },
+  "knowledge-handoff": {
+    "keywords": [
+      "handoff",
+      "resume",
+      "docs"
+    ],
+    "path": "modules/knowledge-handoff.md"
+  },
+  "quality-gate": {
+    "keywords": [
+      "release",
+      "review",
+      "verify"
+    ],
+    "path": "modules/quality-gate.md"
+  },
+  "skill-governance": {
+    "keywords": [
+      "skill",
+      "skills",
+      "inventory",
+      "conflict",
+      "hook",
+      "plugin"
+    ],
+    "path": "modules/skill-governance.md"
+  },
+  "skill-discovery": {
+    "keywords": [
+      "discover",
+      "evaluate",
+      "install-skill",
+      "update-skills",
+      "external skill",
+      "skill discovery",
+      "tools"
+    ],
+    "path": "modules/skill-discovery.md"
+  },
+  "qa-self-eval": {
+    "keywords": [
+      "judge",
+      "self-review",
+      "evaluate",
+      "review",
+      "ship"
+    ],
+    "path": "modules/qa-self-eval.md"
+  },
+  "qa-properties": {
+    "keywords": [
+      "state machine",
+      "workflow",
+      "invariant",
+      "parser",
+      "protocol",
+      "payment",
+      "money",
+      "permission",
+      "properties"
+    ],
+    "path": "modules/qa-properties.md"
+  },
+  "context-models": {
+    "keywords": [
+      "model",
+      "models",
+      "budget",
+      "setup",
+      "plan"
+    ],
+    "path": "modules/context-models.md"
+  }
+}
